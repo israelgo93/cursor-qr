@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Project instructions for coding agents working on Codex QR.
+Project instructions for coding agents working on Cursor QR.
 
-Instrucciones del proyecto para agentes que trabajen en Codex QR.
+Instrucciones del proyecto para agentes que trabajen en Cursor QR.
 
 ## Español
 
@@ -11,7 +11,7 @@ Instrucciones del proyecto para agentes que trabajen en Codex QR.
 - Este proyecto usa Next.js 16. Antes de tocar rutas, layouts, Server Components, Client Components o configuración de Next, revisa la documentación local en `node_modules/next/dist/docs/`.
 - Mantén la aplicación bilingüe. Todo texto visible debe existir en español e inglés en `src/lib/i18n.ts`.
 - Mantén compatibilidad con tema claro, oscuro y sistema usando los tokens de `src/app/globals.css`.
-- La URL de producción documentada es `https://codexqr.vercel.app/`.
+- La URL de producción documentada es `https://qrcursor.vercel.app/`.
 
 ### Validación y commits
 
@@ -69,7 +69,7 @@ En switches sobre unions o enums de TypeScript, usa verificación `never` en el 
 - This project uses Next.js 16. Before changing routes, layouts, Server Components, Client Components, or Next configuration, read the local docs in `node_modules/next/dist/docs/`.
 - Keep the app bilingual. Every visible string must exist in Spanish and English in `src/lib/i18n.ts`.
 - Preserve light, dark, and system theme support using the tokens in `src/app/globals.css`.
-- The documented production URL is `https://codexqr.vercel.app/`.
+- The documented production URL is `https://qrcursor.vercel.app/`.
 
 ### Validation and Commits
 

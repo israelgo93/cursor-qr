@@ -26,6 +26,7 @@ import {
 import { generatePDF } from "@/lib/pdf";
 import {
   DEFAULT_REDEEM_URLS,
+  DEFAULT_LOGO_SRC,
   buildQREntries,
   type QRType,
 } from "@/lib/qr";
@@ -56,8 +57,8 @@ export default function Home() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const copy = translations[language];
-  const defaultLogoSrc = logoForResolvedTheme(resolvedTheme);
-  const logoSrc = customLogoSrc ?? defaultLogoSrc;
+  const appLogoSrc = logoForResolvedTheme(resolvedTheme);
+  const logoSrc = customLogoSrc ?? DEFAULT_LOGO_SRC;
   const logoName = customLogoName ?? copy.defaultLogoName;
   const activeRedeemUrl = redeemUrls[qrType];
   const normalizedUrl = useMemo(
@@ -164,7 +165,7 @@ export default function Home() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `codex-qr-${qrType}-${entries.length}.pdf`;
+      anchor.download = `cursor-qr-${qrType}-${entries.length}.pdf`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -186,12 +187,11 @@ export default function Home() {
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Image
-              src={defaultLogoSrc}
+              src={appLogoSrc}
               alt={copy.navLogoAlt}
               width={34}
               height={34}
               priority
-              unoptimized={defaultLogoSrc.endsWith("codex.png")}
               className="h-8 w-8 object-contain"
             />
             <span className="text-sm font-semibold tracking-tight">{copy.appName}</span>
@@ -227,12 +227,11 @@ export default function Home() {
         >
           <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center">
             <Image
-              src={defaultLogoSrc}
+              src={appLogoSrc}
               alt={copy.navLogoAlt}
               width={72}
               height={72}
               priority
-              unoptimized={defaultLogoSrc.endsWith("codex.png")}
               className="h-[72px] w-[72px] object-contain"
             />
           </div>
@@ -334,7 +333,7 @@ export default function Home() {
           {copy.creatorName}
         </span>
         <a
-          href="https://github.com/israelgo93/codex-qr"
+          href="https://github.com/israelgo93/cursor-qr"
           target="_blank"
           rel="noreferrer"
           aria-label={copy.githubProfile}

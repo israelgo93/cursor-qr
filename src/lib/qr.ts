@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { DARK_LOGO_SRC, logoNeedsDarkBadge } from "@/lib/theme";
+import { CURSOR_CUBE_LOGO_SRC, logoNeedsDarkBadge } from "@/lib/theme";
 
 export type QRType = "api_credits" | "custom_link";
 
@@ -11,8 +11,8 @@ export interface QREntry {
 }
 
 export const API_CREDITS_REDEEM_URL =
-  "https://platform.openai.com/settings/organization/billing/promotions";
-export const CUSTOM_LINK_REDEEM_URL = "https://example.com/redeem?code=";
+  "https://cursor.com/referral?code=";
+export const CUSTOM_LINK_REDEEM_URL = "https://cursor.com/referral?code=";
 export const REDEEM_URL = API_CREDITS_REDEEM_URL;
 
 export const DEFAULT_REDEEM_URLS: Record<QRType, string> = {
@@ -20,7 +20,7 @@ export const DEFAULT_REDEEM_URLS: Record<QRType, string> = {
   custom_link: CUSTOM_LINK_REDEEM_URL,
 };
 
-export const DEFAULT_LOGO_SRC = DARK_LOGO_SRC;
+export const DEFAULT_LOGO_SRC = CURSOR_CUBE_LOGO_SRC;
 
 const cachedLogos = new Map<string, HTMLImageElement>();
 const cachedLogoBounds = new Map<string, ImageCropBounds>();
@@ -278,13 +278,7 @@ export function buildQREntry(
 }
 
 function buildApiCreditsEntry(value: string, redeemUrl: string): QREntry {
-  const targetUrl = normalizeBaseUrl(redeemUrl, API_CREDITS_REDEEM_URL);
-  return {
-    rawValue: value,
-    codeLabel: value,
-    targetUrl,
-    displayUrl: compactDisplayURL(targetUrl),
-  };
+  return buildCustomLinkEntry(value, redeemUrl);
 }
 
 function buildCustomLinkEntry(value: string, redeemUrl: string): QREntry {

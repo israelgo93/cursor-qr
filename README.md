@@ -1,16 +1,16 @@
 <p align="center">
-  <a href="https://codexqr.vercel.app/">
-    <img src="./public/logos/Codex%20256%20x%20256.png" alt="Codex QR logo" width="88" height="88" />
+  <a href="https://qrcursor.vercel.app/">
+    <img src="./public/Logos%20Cursor/CUBE_2D_LIGHT.png" alt="Cursor QR logo" width="88" height="88" />
   </a>
 </p>
 
-# Codex QR
+# Cursor QR
 
-Generador bilingüe para crear códigos QR imprimibles para **OpenAI API credits** y **ChatGPT Plus**.
+Generador bilingüe para crear códigos QR imprimibles para **referrals de Cursor** y **enlaces personalizados**.
 
-Bilingual generator for printable QR codes for **OpenAI API credits** and **ChatGPT Plus**.
+Bilingual generator for printable QR codes for **Cursor referrals** and **custom links**.
 
-**Producción / Production:** [https://codexqr.vercel.app/](https://codexqr.vercel.app/)
+**Producción / Production:** [https://qrcursor.vercel.app/](https://qrcursor.vercel.app/)
 
 ---
 
@@ -18,22 +18,22 @@ Bilingual generator for printable QR codes for **OpenAI API credits** and **Chat
 
 ### Descripción
 
-Codex QR permite pegar códigos, cargar archivos CSV y exportar un PDF A4 listo para imprimir. La aplicación soporta dos tipos de QR:
+Cursor QR permite pegar códigos, cargar archivos CSV/XLSX y exportar un PDF A4 listo para imprimir. La aplicación soporta dos tipos de QR:
 
-- **OpenAI API credits:** el QR apunta a la página de promociones de OpenAI Platform y la tarjeta muestra el código promocional.
-- **ChatGPT Plus:** el QR apunta al enlace individual de ChatGPT Plus. La entrada puede ser solo el código, una URL completa o una URL sin esquema como `chatgpt.com/p/CODIGO`.
+- **Cursor referral:** el QR apunta al enlace de referral de Cursor y la tarjeta muestra el código.
+- **Enlace personalizado:** la entrada puede ser solo el código, una URL completa o una URL sin esquema como `cursor.com/referral?code=CODIGO`.
 
 La experiencia es completamente local en el navegador: no hay backend, base de datos ni almacenamiento de códigos en servidor.
 
 ### Funcionalidades
 
-- Selector de tipo de QR: `OpenAI API credits` o `ChatGPT Plus`.
+- Selector de tipo de QR: `Cursor referral` o `Enlace personalizado`.
 - Entrada manual por texto con separación por espacios, comas, punto y coma o saltos de línea.
-- Carga CSV con detección automática de columnas relevantes.
-- Normalización de enlaces de ChatGPT Plus:
-  - `CODIGO` -> `https://chatgpt.com/p/CODIGO`
-  - `chatgpt.com/p/CODIGO` -> `https://chatgpt.com/p/CODIGO`
-  - `https://chatgpt.com/p/CODIGO` -> se usa tal cual.
+- Carga CSV/XLSX con detección automática de columnas relevantes.
+- Normalización de enlaces de Cursor:
+  - `CODIGO` -> `https://cursor.com/referral?code=CODIGO`
+  - `cursor.com/referral?code=CODIGO` -> `https://cursor.com/referral?code=CODIGO`
+  - `https://cursor.com/referral?code=CODIGO` -> se usa tal cual.
 - Exportación PDF A4 con 9 tarjetas por página.
 - Logo central configurable y logo automático según tema.
 - Tema claro, oscuro y sistema.
@@ -44,22 +44,22 @@ La experiencia es completamente local en el navegador: no hay backend, base de d
 
 | Tipo | URL por defecto |
 | --- | --- |
-| OpenAI API credits | `https://platform.openai.com/settings/organization/billing/promotions` |
-| ChatGPT Plus | `https://chatgpt.com/p/` |
-| Producción | `https://codexqr.vercel.app/` |
+| Cursor referral | `https://cursor.com/referral?code=` |
+| Enlace personalizado | `https://cursor.com/referral?code=` |
+| Producción | `https://qrcursor.vercel.app/` |
 
-### CSV soportado
+### CSV/XLSX soportado
 
-Para **OpenAI API credits**, se priorizan columnas como:
+Para **Cursor referral**, se priorizan columnas como:
 
 ```text
 codes_promotional, promotional_code, promo_code, code, codes, coupon
 ```
 
-Para **ChatGPT Plus**, se priorizan columnas como:
+Para **Enlace personalizado**, se priorizan columnas como:
 
 ```text
-url, link, chatgpt_url, chatgpt_link, redeem_url, code, codes
+url, link, redeem_url, redemption_url, target_url, event_url, code, codes
 ```
 
 Si no hay coincidencias claras, la app usa la primera columna con contenido.
@@ -107,13 +107,13 @@ src/
     QRCard.tsx
     SettingsModal.tsx
   lib/
-    csv.ts           # lectura y selección de columnas CSV
+    csv.ts           # lectura y selección de columnas CSV/XLSX
     i18n.ts          # textos bilingües
     pdf.ts           # exportación PDF
     qr.ts            # tipos, normalización y render QR
     theme.ts         # tema y logos
 public/
-  logos/
+  Logos Cursor/
 ```
 
 ### Temas y logos
@@ -124,10 +124,12 @@ El botón de tema alterna:
 Claro -> Oscuro -> Sistema -> Claro
 ```
 
-El logo por defecto cambia según el tema resuelto:
+El logo de la app cambia según el tema resuelto:
 
-- `public/logos/codex.png` para tema claro.
-- `public/logos/Codex 256 x 256.png` para tema oscuro.
+- `public/Logos Cursor/CUBE_2D_LIGHT.png` para tema claro.
+- `public/Logos Cursor/CUBE_2D_DARK.png` para tema oscuro.
+
+El logo central por defecto del QR usa `public/Logos Cursor/CUBE_2D_LIGHT.png`.
 
 Si se carga un logo personalizado, ese logo se usa en la vista previa y en el PDF.
 
@@ -135,7 +137,7 @@ Si se carga un logo personalizado, ese logo se usa en la vista previa y en el PD
 
 El sitio de producción está publicado en Vercel:
 
-[https://codexqr.vercel.app/](https://codexqr.vercel.app/)
+[https://qrcursor.vercel.app/](https://qrcursor.vercel.app/)
 
 Para desplegar manualmente desde una sesión autenticada:
 
@@ -157,7 +159,7 @@ Apache 2.0. Consulta [LICENSE](./LICENSE).
 
 ### Créditos
 
-Creado por [Israel Julio Gomez](https://github.com/israelgo93) para la comunidad de OpenAI Developers.
+Creado por [Israel Julio Gomez](https://github.com/israelgo93).
 
 ---
 
@@ -165,22 +167,22 @@ Creado por [Israel Julio Gomez](https://github.com/israelgo93) para la comunidad
 
 ### Description
 
-Codex QR lets you paste codes, upload CSV files, and export a print-ready A4 PDF. The app supports two QR types:
+Cursor QR lets you paste codes, upload CSV/XLSX files, and export a print-ready A4 PDF. The app supports two QR types:
 
-- **OpenAI API credits:** the QR points to the OpenAI Platform promotions page and the card shows the promotional code.
-- **ChatGPT Plus:** the QR points to the attendee-specific ChatGPT Plus link. Input may be only the code, a full URL, or a scheme-less URL such as `chatgpt.com/p/CODE`.
+- **Cursor referral:** the QR points to the Cursor referral link and the card shows the code.
+- **Custom link:** input may be only the code, a full URL, or a scheme-less URL such as `cursor.com/referral?code=CODE`.
 
 All processing happens in the browser. There is no backend, database, or server-side code storage.
 
 ### Features
 
-- QR type selector: `OpenAI API credits` or `ChatGPT Plus`.
+- QR type selector: `Cursor referral` or `Custom link`.
 - Manual text input split by spaces, commas, semicolons, or line breaks.
-- CSV upload with automatic relevant-column detection.
-- ChatGPT Plus link normalization:
-  - `CODE` -> `https://chatgpt.com/p/CODE`
-  - `chatgpt.com/p/CODE` -> `https://chatgpt.com/p/CODE`
-  - `https://chatgpt.com/p/CODE` -> used as provided.
+- CSV/XLSX upload with automatic relevant-column detection.
+- Cursor link normalization:
+  - `CODE` -> `https://cursor.com/referral?code=CODE`
+  - `cursor.com/referral?code=CODE` -> `https://cursor.com/referral?code=CODE`
+  - `https://cursor.com/referral?code=CODE` -> used as provided.
 - A4 PDF export with 9 cards per page.
 - Configurable center logo and automatic logo by theme.
 - Light, dark, and system theme modes.
@@ -191,22 +193,22 @@ All processing happens in the browser. There is no backend, database, or server-
 
 | Type | Default URL |
 | --- | --- |
-| OpenAI API credits | `https://platform.openai.com/settings/organization/billing/promotions` |
-| ChatGPT Plus | `https://chatgpt.com/p/` |
-| Production | `https://codexqr.vercel.app/` |
+| Cursor referral | `https://cursor.com/referral?code=` |
+| Custom link | `https://cursor.com/referral?code=` |
+| Production | `https://qrcursor.vercel.app/` |
 
-### Supported CSV
+### Supported CSV/XLSX
 
-For **OpenAI API credits**, the app prioritizes columns like:
+For **Cursor referral**, the app prioritizes columns like:
 
 ```text
 codes_promotional, promotional_code, promo_code, code, codes, coupon
 ```
 
-For **ChatGPT Plus**, the app prioritizes columns like:
+For **Custom link**, the app prioritizes columns like:
 
 ```text
-url, link, chatgpt_url, chatgpt_link, redeem_url, code, codes
+url, link, redeem_url, redemption_url, target_url, event_url, code, codes
 ```
 
 If no clear match is found, the app uses the first non-empty column.
@@ -243,7 +245,7 @@ npm run check
 
 Production is hosted on Vercel:
 
-[https://codexqr.vercel.app/](https://codexqr.vercel.app/)
+[https://qrcursor.vercel.app/](https://qrcursor.vercel.app/)
 
 Manual deployment from an authenticated session:
 

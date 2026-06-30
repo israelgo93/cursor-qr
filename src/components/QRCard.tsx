@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
+  DEFAULT_LOGO_SRC,
   compactDisplayURL,
   displayURL,
   generateQRDataURL,
   type QREntry,
 } from "@/lib/qr";
-import { DARK_LOGO_SRC } from "@/lib/theme";
 
 interface QRCardProps {
   entry: QREntry;
@@ -22,7 +22,7 @@ interface QRCardProps {
 export default function QRCard({
   entry,
   index,
-  logoSrc = DARK_LOGO_SRC,
+  logoSrc = DEFAULT_LOGO_SRC,
   altText,
   logoAlt,
 }: QRCardProps) {
@@ -63,7 +63,7 @@ export default function QRCard({
           alt={logoAlt}
           width={20}
           height={20}
-          className="opacity-80"
+          className="h-5 w-5 object-contain opacity-80"
           unoptimized={logoSrc.startsWith("data:")}
         />
       </div>

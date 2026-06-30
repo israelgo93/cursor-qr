@@ -1,10 +1,10 @@
 # Guía de contribución
 
-Gracias por ayudar a mejorar Codex QR. El objetivo del proyecto es mantener una herramienta simple, confiable y lista para eventos comunitarios donde se imprimen QR para OpenAI API credits o ChatGPT Plus.
+Gracias por ayudar a mejorar Cursor QR. El objetivo del proyecto es mantener una herramienta simple, confiable y lista para eventos donde se imprimen QR para referrals de Cursor o enlaces personalizados.
 
 ## Principios del proyecto
 
-- Mantén el flujo principal directo: elegir tipo de QR, pegar o cargar CSV, revisar vista previa y descargar PDF.
+- Mantén el flujo principal directo: elegir tipo de QR, pegar o cargar CSV/XLSX, revisar vista previa y descargar PDF.
 - Conserva la experiencia bilingüe. Todo texto visible debe existir en español e inglés dentro de `src/lib/i18n.ts`.
 - Respeta tema claro, oscuro y sistema usando los tokens de `src/app/globals.css`.
 - No agregues backend si la necesidad puede resolverse en cliente. Los códigos no deben almacenarse en servidor.
@@ -14,9 +14,9 @@ Gracias por ayudar a mejorar Codex QR. El objetivo del proyecto es mantener una 
 
 - Revisa `AGENTS.md`; este proyecto usa Next.js 16 y requiere consultar la documentación local en `node_modules/next/dist/docs/` antes de tocar rutas, layouts o APIs de Next.
 - Mantén los defaults documentados:
-  - Producción: `https://codexqr.vercel.app/`
-  - API credits: `https://platform.openai.com/settings/organization/billing/promotions`
-  - ChatGPT Plus: `https://chatgpt.com/p/`
+  - Producción: `https://qrcursor.vercel.app/`
+  - Cursor referral: `https://cursor.com/referral?code=`
+  - Enlace personalizado: `https://cursor.com/referral?code=`
 - Si agregas un nuevo tipo de QR, modela el caso explícitamente en `QRType` y usa `switch` exhaustivo con `never`.
 - No uses `any` ni `(variable as any)`. Define o extiende tipos específicos.
 
@@ -53,15 +53,15 @@ Si el usuario pide un commit, primero ejecuta build, corrige errores o warnings,
 - Revisa tema claro, oscuro y sistema.
 - Evita textos que se salgan de botones, tarjetas o inputs.
 - Reutiliza patrones existentes: paneles, botones, campos, selector segmentado y tokens CSS.
-- No agregues imágenes decorativas innecesarias. El logo oficial vive en `public/logos/`.
+- No agregues imágenes decorativas innecesarias. El logo oficial vive en `public/Logos Cursor/`.
 
-## Cambios de QR y CSV
+## Cambios de QR y CSV/XLSX
 
-- API credits espera códigos; el QR apunta a la URL de promociones de OpenAI Platform.
-- ChatGPT Plus acepta códigos, URLs completas y URLs sin esquema.
-- Si modificas parsing CSV, conserva detección de columnas para ambos modos:
-  - API: `codes_promotional`, `promotional_code`, `promo_code`, `code`, `codes`, `coupon`.
-  - ChatGPT: `url`, `link`, `chatgpt_url`, `chatgpt_link`, `redeem_url`, `code`, `codes`.
+- Cursor referral espera códigos; el QR apunta a la URL de referral de Cursor.
+- Enlace personalizado acepta códigos, URLs completas y URLs sin esquema.
+- Si modificas parsing CSV/XLSX, conserva detección de columnas para ambos modos:
+  - Cursor referral: `codes_promotional`, `promotional_code`, `promo_code`, `code`, `codes`, `coupon`.
+  - Enlace personalizado: `url`, `link`, `redeem_url`, `redemption_url`, `target_url`, `event_url`, `code`, `codes`.
 - Mantén `QREntry` como contrato para preview y PDF.
 
 ## Pull requests
@@ -78,7 +78,7 @@ Incluye:
 
 Producción está en Vercel:
 
-[https://codexqr.vercel.app/](https://codexqr.vercel.app/)
+[https://qrcursor.vercel.app/](https://qrcursor.vercel.app/)
 
 Deploy manual desde una sesión autenticada:
 
@@ -92,11 +92,11 @@ Si se configura integración GitHub en Vercel, los deploys deben ejecutarse desd
 
 # Contributing Guide
 
-Codex QR should remain simple, reliable, and ready for community events that print QR codes for OpenAI API credits or ChatGPT Plus.
+Cursor QR should remain simple, reliable, and ready for events that print QR codes for Cursor referrals or custom links.
 
 ## Project Rules
 
-- Keep the main flow direct: choose QR type, paste or upload CSV, preview, download PDF.
+- Keep the main flow direct: choose QR type, paste or upload CSV/XLSX, preview, download PDF.
 - Keep the UI bilingual. Every visible string must exist in Spanish and English in `src/lib/i18n.ts`.
 - Preserve light, dark, and system themes using the tokens in `src/app/globals.css`.
 - Do not add a backend unless the product requirement truly needs one.
@@ -116,4 +116,4 @@ This runs linting, TypeScript validation, and the production build.
 
 Production URL:
 
-[https://codexqr.vercel.app/](https://codexqr.vercel.app/)
+[https://qrcursor.vercel.app/](https://qrcursor.vercel.app/)

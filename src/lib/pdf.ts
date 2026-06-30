@@ -132,7 +132,7 @@ export async function generatePDF(
     pdf.setFontSize(10);
     pdf.text(`#${i + 1}`, x + 3, y + 5);
 
-    // Codex logo top-right
+    // Cursor logo top-right
     const logoSize = 7;
     pdf.addImage(
       logoData,

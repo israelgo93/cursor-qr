@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { parseCSV } from "@/lib/csv";
+import { parseCodeFile } from "@/lib/csv";
 import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n";
 import { parseCodesFromText, type QRType } from "@/lib/qr";
@@ -50,7 +50,7 @@ export default function CodeInput({
     setError(null);
     setFileName(file.name);
     try {
-      const values = await parseCSV(file, qrType);
+      const values = await parseCodeFile(file, qrType);
       if (!values.length) {
         setError(inputCopy.csvEmptyError);
         return;
@@ -145,7 +145,7 @@ export default function CodeInput({
             <input
               ref={fileRef}
               type="file"
-              accept=".csv,text/csv"
+              accept=".csv,text/csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
               className="hidden"
               onChange={(event) => {
                 const file = event.target.files?.[0];
@@ -225,7 +225,7 @@ function getInputCopy(copy: Dictionary, qrType: QRType) {
         pasteError: copy.pasteErrorApiCredits,
         csvEmptyError: copy.csvEmptyErrorApiCredits,
         csvColumnHint: copy.csvColumnHintApiCredits,
-        csvColumnExample: "codes_promotional",
+        csvColumnExample: "code",
       };
     case "custom_link":
       return {

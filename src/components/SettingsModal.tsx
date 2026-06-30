@@ -136,6 +136,7 @@ export default function SettingsModal({
               alt={copy.selectedLogo}
               width={38}
               height={38}
+              className="h-[38px] w-[38px] object-contain"
               unoptimized={logoSrc.startsWith("data:")}
             />
             <div className="min-w-0">

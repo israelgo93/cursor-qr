@@ -3,8 +3,9 @@ export type ResolvedTheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "codexqr-theme";
 
-export const LIGHT_LOGO_SRC = "/logos/codex.png";
-export const DARK_LOGO_SRC = "/logos/Codex 256 x 256.png";
+export const CURSOR_CUBE_LOGO_SRC = "/Logos Cursor/CUBE_2D_LIGHT.png";
+export const LIGHT_LOGO_SRC = CURSOR_CUBE_LOGO_SRC;
+export const DARK_LOGO_SRC = "/Logos Cursor/CUBE_2D_DARK.png";
 
 export function isThemeMode(value: string | null): value is ThemeMode {
   return value === "light" || value === "dark" || value === "system";
